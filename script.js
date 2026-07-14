@@ -1,110 +1,13 @@
 // Variables
-let number1 = "";
-let number2 = "";
-let operator = "";
-let expression = "";
-let numAndOperator = [];
-let currentNumber = "";
+let operand1 = null;
+let operand2 = null;
+let operator = null;
+let startingNewNumber = false;
 
-// Nodes/NodeLists for the DOM
-const buttons = document.querySelectorAll(".button");
-const screenTop = document.querySelector(".screen-top");
-const screenBottom = document.querySelector(".screen-bottom");
-const numberButtons = document.querySelectorAll(".number-button")
-const operatorButtons = document.querySelectorAll(".operator-button");
-
-
-function updateTopDisplay() {
-    screenTop.innerText = expression;
-}
-
-// Called when the user presses any of the number ubttons
-function appendNumber() {
-    // Add an event listener to each number button
-    numberButtons.forEach((button) => {
-        button.addEventListener("click", () => {
-            // Adds the number button's value to the current number string
-            const value = button.innerText;
-            currentNumber += value;
-            expression += value;
-            screenTop.innerText = expression;
-        });
-    });
-}
-
-// Called when the user presses any of the operator buttons
-function operatorInput() {
-    //Add an event listener to each number button
-    operatorButtons.forEach((operatorButton) => {
-        operatorButton.addEventListener("click", () => {
-            // Push the current number onto the array
-            numAndOperator.push(currentNumber);
-            operator = button.innerText;
-            expression += operatorValue;
-
-            //Push the operator onto the array
-            numAndOperator.push(operator);
-
-            //Modify the text displayed by the calculator
-            screenTop.innerText = expression;
-        });
-    });
-}
-
-// Called when the user presses the "=" button
-function calculate() {
-
-    //If the first and last element in the array are numbers, assign them to number1 and number2
-    if(numAndOperator[0].isInteger()) {
-        number1 = parseInt(numAndOperator[0]);
-    }
-
-    if(numAndOperator[2].isInteger()) {
-        number2 = parseInt(numAndOperator[numAndOperator.length - 1]);
-    }
-
-
-}
-
-
-// clears all of the numbers, expressions and empties out the screen display.
-function clear() {
-    // Reset all of the variables and all of the calculator text.
-    number1 = "";
-    number2 = "";
-    operator = "";
-    expression = "";
-    screenTop.innerText = "";
-    screenBottom.innerText = "";
-    numAndOperator = [];
-}
-
-// event listener for the button click
-buttons.forEach((button) => {
-    button.addEventListener("click", () => {
-        const value = button.innerText;
-
-        if(value === "AC") {
-            clear();
-        }
-
-        switch(value) {
-            case "+":
-                operator += "+";
-                break;
-            case "-":
-                operator += "-";
-                break;
-            case "*":
-                operator += "*";
-                break;
-            case "/":
-                operator += "/";
-                break;
-        }
-
-    });
-})
+// References to DOM elements
+const calculatorScreen = document.querySelector(".calculator-screen");
+const allButtons = document.querySelectorAll(".calc-button");
+const numButtons = document.querySelectorAll(".number");
 
 function add(num1, num2) {
     console.log("debug: " + num1 + " + " + num2);
@@ -124,27 +27,110 @@ function multiply(num1, num2) {
 
 function divide(num1, num2) {
     if(num2 == 0) {
-        console.log("Division by 0.")
-        return;
+        return "Error"
     }
-    console.log("debug: " + num1 + " / " + num2);
+    console.log(num1 + " / " + num2);
     return num1 / num2;
 }
 
 function operate(num1, num2, operator) {
-    if(operator === "+") {
-        return add(num1, num2);
+    switch(operator) {
+        case "+":
+            return add(num1, num2);
+            break;
+        case "-":
+            return subtract(num1, num2);
+            break;
+        case "*":
+            return multiply(num1, num2);
+            break;
+        case "/":
+            return divide(num1, num2);
+            break;
+        default:
+            console.log("Unknown operation");
     }
+}
 
-    else if(operator === "-") {
-        return subtract(num1, num2);
-    }
+// Helper functions for the multiply and divide by symbol
+function getOperatorSymbol(buttonText) {
+    // If it is a multiply/divide symbol, then return their arithmetic equivalent
+    if(buttonText === "×") { return "*" }
+    if(buttonText === "÷") { return "/"}
 
-    else if (operator === "*") {
-        return multiply(num1, num2);
-    }
+    // Otherwise, just return the normal operator.
+    return buttonText;
+}
 
-    else if (operator === "/") {
-        return divide(num1, num2);
-    }
+// Event listener for number button clicks
+allButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+        if(button.classList.contains("number")) {
+            // If an operator button has just been clicked, then
+            if(startingNewNumber) {
+                // Set the text content of the screen to the first number button pressed
+                calculatorScreen.textContent = button.textContent;
+                // Set starting new number to false
+                startingNewNumber = false;
+            }
+            else {
+                // If the number is not new, then we just append the content of the number button pressed.
+                calculatorScreen.textContent += button.textContent;
+            }
+        }
+        else if(button.classList.contains("binary-op")) {
+            /* */
+            // Grab the current number inside of the calculator screen
+            const screenValue = parseFloat(calculatorScreen.textContent);
+
+            // If the first operand is null, then first assign the operand1 with the correct number and operator
+            if(operand1 === null) {
+                operand1 = screenValue;
+            }
+
+            // Chaining
+            else if(!startingNewNumber) {
+                operand2 = screenValue;
+                operand1 = operate(operand1, operand2, operator)
+                calculatorScreen.textContent = String(operand1)
+            }
+            operator = getOperatorSymbol(button.textContent);
+            startingNewNumber = true;
+
+        }
+        else if(button.classList.contains("clear")) {
+            // Clears out the calculator screen
+            clearCalculator();
+        }
+
+        else if(button.classList.contains("equals")) {
+            // If incomplete, then display incorrect text and then clear the operator
+            if(operator === null || startingNewNumber) {
+                calculatorScreen.textContent = "Incomplete operation."
+                clearCalculator();
+            }
+
+            // Grab operand 2 and perform the operation
+            operand2 = parseFloat(calculatorScreen.textContent);
+            operand1 = operate(operand1, operand2, operator);
+            calculatorScreen.textContent = String(operand1);
+
+            // Set operator to null and set the starting new number to true for chaining
+            operator = null;
+            startingNewNumber = true;
+        }
+
+        else if(button.classList.contains("decimal-point")) {
+
+        }
+    });
+});
+
+// Helper functions
+function clearCalculator() {
+    calculatorScreen.textContent = "";
+    operand1 = null;
+    operand2 = null;
+    operator = null;
+    startingNewNumber = false;
 }

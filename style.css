@@ -1,29 +1,93 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-size: 16px;
+
+    --calc-size: 16rem;
+    --calc-button-color: #049e5b;
+    --operator-button-color: #FFCC00;
+
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    background-color: #8E9492;
+}
+
 .header {
     display: flex;
     justify-content: center;
-    align-items: center;
-    height: 25%;
-    width: 100%;
-    background-color: orange;
+    font-weight: bold;
+    font-size: 36px;
+    padding: 0.5em;
 }
 
+body {
+    min-height: 100vh;
+    padding: 5%
+}
 .container {
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
-    margin-top: 400px;
 }
 
-.rows {
+.calculator-body {
+    min-width: var(--calc-size);
+
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    gap: 1rem;
+
+    background-color: #004225;
+    border: 2px solid white;
+    border-radius: 1rem;
+    padding: 1rem;
 }
 
-.button {
-    height: 5em;
-    width: 5em;
-    margin: .2em
+.calculator-screen {
+    display: flex;
+    flex-direction: row;
+    /* Sets the text within the calculator screen to be centered vertically and begins at the right*/
+    justify-content: flex-end;
+    align-items: center;
+
+    width: var(--calc-size);
+    height: calc(var(--calc-size) / 5);
+
+    border: 2px solid black;
+    border-radius: 0.5rem;
+
+    background-color: var(--calc-button-color);
+}
+
+.calculator-buttons {
+    display: flex;
+    flex-flow: column wrap;
+}
+
+.calc-row {
+    display: flex;
+    flex-flow: column-wrap;
+}
+
+.calc-button {
+
+    width: calc((var(--calc-size) / 4 ));
+    margin: 0.5rem;
+    aspect-ratio: 1/1;
+
+    border: 2px solid white;
+    border-radius: 0.5rem;
+
+    font-size: 2rem;
+    background-color: var(--calc-button-color);
+}
+
+.binary-op, .equals {
+    background-color: var(--operator-button-color);
 }

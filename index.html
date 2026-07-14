@@ -4,48 +4,49 @@
     <head>
         <meta charset = "UTF-8">
         <title>Calculator App</title>
-        <script src = "script.js"></script>
+        <script src = "script.js" defer></script>
         <link rel = "stylesheet" href = "style.css">
+        <style>
+            @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+        </style>
     </head>
 
     <body>
-        <div class = "header">
-            <h1 class = "header-text">Calculator App</h1>
-        </div>
+        <div class="header">Calculator App</div>
 
-        <div class = "container">
-            <div class = "calculator-display">
-                <div class = "screen-top"></div>
-                <div class = "screen-bottom"></div>
-            </div>
-            <div class = "buttons">
-                <div class = "rows">
-                    <div class = "row-1">
-                        <button class = "button number-button">7</button>
-                        <button class = "button number-button">8</button>
-                        <button class = "button number-button">9</button>
-                        <button class = "button operator-button">/</button>
+        <div class="container">
+            <div class="calculator-body">
+                <div class="calculator-screen"></div>
+                <div class="calculator-buttons">
+                    <div class="button-row">
+                        <button class="calc-button clear">C</button>
+                        <button class="calc-button sqrt unary-op">√</button>
+                        <button class="calc-button modulo binary-op">%</button>
+                        <button class="calc-button divide binary-op">÷</button>
                     </div>
-                    <div class = "row-2">
-                        <button class = "button number-button">4</button>
-                        <button class = "button number-button">5</button>
-                        <button class = "button number-button">6</button>
-                        <button class = "button operator-button">*</button>
+                    <div class="button-row">
+                        <button class="calc-button number">7</button>
+                        <button class="calc-button number">8</button>
+                        <button class="calc-button number">9</button>
+                        <button class="calc-button binary-op">×</button>
                     </div>
-                    <div class = "row-3">
-                        <button class = "button number-button">1</button>
-                        <button class = "button number-button">2</button>
-                        <button class = "button number-button">3</button>
-                        <button class = "button operator-button">-</button>
+                    <div class="button-row">
+                        <button class="calc-button number">4</button>
+                        <button class="calc-button number">5</button>
+                        <button class="calc-button number">6</button>
+                        <button class="calc-button binary-op">-</button>
                     </div>
-                    <div class = "row-4">
-                        <button class = "button number-button">0</button>
-                        <button class = "button button-dot">.</button>
-                        <button class = "button button-calculate">=</button>
-                        <button class = "button operator-button">+</button>
+                    <div class="button-row">
+                        <button class="calc-button number">1</button>
+                        <button class="calc-button number">2</button>
+                        <button class="calc-button number">3</button>
+                        <button class="calc-button binary-op">+</button>
                     </div>
-                    <div class = "row-5">
-                        <button class = "button button-clear">AC</button>
+                    <div class="button-row">
+                        <button class="calc-button number">0</button>
+                        <button class="calc-button decimal-point">.</button>
+                        <button class="calc-button unary-op">±</button>
+                        <button class="calc-button equals">=</button>
                     </div>
                 </div>
             </div>
